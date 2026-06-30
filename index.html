@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Плей-офф ЧМ-2026 — интерактивная горизонтальная сетка</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="layout">
+        <div class="stage" id="stage">
+          <div class="stage-toolbar">
+            <div class="brand"><small> интерактивная сетка</small></div>
+            <div class="board-title">
+              <h1>Плей-офф ЧМ-2026</h1>
+              <p>Введите счёт или кликните на сборную, которая пройдёт в следующий раунд</p>
+            </div>
+            <div class="toolbar-actions">
+              <button class="icon-btn" id="authOpenBtn" type="button" aria-label="Открыть вход">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <path d="M10 17l5-5-5-5" />
+                  <path d="M15 12H3" />
+                </svg>
+              </button>
+              <button class="ghost-btn" id="resetBtn" type="button">Сбросить выбор</button>
+              <div class="auth-status" id="authStatus">Только просмотр</div>
+            </div>
+          </div>
+
+          <div class="bracket-board" id="board">
+            <svg class="connector-layer" id="connectorLayer" aria-hidden="true"></svg>
+            <div class="bracket-grid" id="matchLayer"></div>
+          </div>
+        </div>
+
+        <aside class="schedule" aria-label="Расписание матчей">
+          <div class="schedule-top">
+            <div>
+              <h2>Расписание</h2>
+              <p>Все пары и даты добавлены по исходному расписанию. Поздние стадии автоматически заполняются после выбора победителей.</p>
+            </div>
+            <div class="hint">
+              <i>?</i>
+              <span
+                >Победитель выбирается автоматически, если счёт не равный. Если счёт равный, появится поле <strong>с.п.</strong>: впишите
+                пенальти, и победитель определится по серии. Ручной клик по команде тоже работает.</span
+              >
+            </div>
+          </div>
+          <div class="schedule-filters" id="scheduleFilters"></div>
+          <div class="schedule-list" id="scheduleList"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="auth-modal" id="authModal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="icon-btn auth-close" type="button" data-auth-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <h2 id="authTitle">Редактирование результатов</h2>
+        <p>Войдите в аккаунт Supabase, чтобы менять счёт, выбирать победителей и сохранять сетку.</p>
+
+        <form class="auth-form" id="authForm">
+          <input class="auth-input" id="authEmail" type="email" autocomplete="email" placeholder="email" />
+          <input class="auth-input" id="authPassword" type="password" autocomplete="current-password" placeholder="пароль" />
+          <button class="ghost-btn auth-btn" id="loginBtn" type="submit">Войти</button>
+          <button class="ghost-btn auth-btn" id="logoutBtn" type="button" hidden>Выйти</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" defer>
+      import { polyfillCountryFlagEmojis } from 'https://cdn.skypack.dev/country-flag-emoji-polyfill';
+      polyfillCountryFlagEmojis();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
