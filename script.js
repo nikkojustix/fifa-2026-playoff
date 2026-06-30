@@ -8,8 +8,9 @@ const roundNames = {
 };
 
 const SUPABASE_CONFIG = {
-  url: 'https://YOUR_PROJECT_REF.supabase.co',
-  anonKey: 'YOUR_SUPABASE_ANON_KEY',
+  url: 'https://hvifeglxintrswdrfpie.supabase.co',
+  anonKey:
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2aWZlZ2x4aW50cnN3ZHJmcGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI4MDg0MjgsImV4cCI6MjA5ODM4NDQyOH0.01K6EW7fNNmMVdPCX66cfRs-uC8TMT_Td-mY0Liv2qU',
   stateId: 'main',
 };
 
@@ -506,11 +507,7 @@ function applyState(state = {}) {
 async function loadRemoteState() {
   if (!supabaseClient) return;
 
-  const { data, error } = await supabaseClient
-    .from('bracket_state')
-    .select('state')
-    .eq('id', SUPABASE_CONFIG.stateId)
-    .maybeSingle();
+  const { data, error } = await supabaseClient.from('bracket_state').select('state').eq('id', SUPABASE_CONFIG.stateId).maybeSingle();
 
   if (error) {
     setAuthStatus(`Ошибка загрузки: ${error.message}`, 'warn');
